@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Morning Dispatch — Tuesday, April 28, 2026</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    background: #fdf9ed;
+    color: #1a1a1a;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    margin: 0;
+    padding: 32px 16px;
+    line-height: 1.5;
+  }
+  .paper {
+    max-width: 1080px;
+    margin: 0 auto;
+    background: #fdf9ed;
+    border: 1px solid #1a1a1a;
+    padding: 40px 48px 56px;
+    box-shadow: 0 2px 0 #1a1a1a;
+  }
+  .masthead {
+    text-align: center;
+    border-bottom: 4px double #1a1a1a;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+  }
+  .masthead h1 {
+    font-size: 64px;
+    margin: 0;
+    letter-spacing: 1px;
+    font-weight: 900;
+    font-family: "Times New Roman", Times, serif;
+  }
+  .masthead .subtitle {
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+  .masthead .motto {
+    font-style: italic;
+    font-size: 16px;
+    margin-top: 8px;
+    color: #444;
+  }
+  .dateline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #1a1a1a;
+    padding: 8px 0 12px;
+    margin-bottom: 28px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .section {
+    margin-bottom: 36px;
+  }
+  .section-label {
+    font-size: 12px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    text-align: center;
+    border-top: 2px solid #1a1a1a;
+    border-bottom: 2px solid #1a1a1a;
+    padding: 6px 0;
+    margin-bottom: 18px;
+    font-weight: bold;
+  }
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+  .four-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 20px;
+  }
+  .day-col {
+    border-left: 1px solid #888;
+    padding-left: 14px;
+  }
+  .day-col:first-child {
+    border-left: none;
+    padding-left: 0;
+  }
+  .day-header {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #1a1a1a;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+    font-weight: bold;
+  }
+  .day-header .date {
+    color: #666;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-left: 6px;
+  }
+  .event {
+    margin-bottom: 14px;
+  }
+  .event-time {
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #8b1a1a;
+  }
+  .event-title {
+    font-size: 15px;
+    margin: 2px 0 2px;
+    font-weight: bold;
+  }
+  .event-meta {
+    font-size: 12px;
+    color: #555;
+  }
+  .empty {
+    color: #888;
+    font-style: italic;
+    font-size: 13px;
+  }
+  .email-card {
+    border: 1px solid #1a1a1a;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    background: #fbf4dd;
+  }
+  .email-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2px 10px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: bold;
+    border: 1px solid #1a1a1a;
+  }
+  .pill.high { background: #8b1a1a; color: #fdf9ed; border-color: #8b1a1a; }
+  .pill.med { background: #c4922a; color: #fdf9ed; border-color: #c4922a; }
+  .pill.low { background: #fdf9ed; color: #1a1a1a; }
+  .email-sender {
+    font-size: 12px;
+    color: #555;
+  }
+  .email-subject {
+    font-weight: bold;
+    font-size: 16px;
+    margin: 6px 0 4px;
+  }
+  .email-subject a {
+    color: #1a1a1a;
+    text-decoration: none;
+    border-bottom: 1px dotted #1a1a1a;
+  }
+  .email-reason {
+    font-size: 13px;
+    color: #333;
+    margin-bottom: 8px;
+  }
+  .reply-box {
+    background: #f3ead0;
+    border-left: 3px solid #8b1a1a;
+    padding: 8px 12px;
+    font-style: italic;
+    font-size: 13px;
+    color: #2a2a2a;
+  }
+  .reply-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8b1a1a;
+    font-style: normal;
+    font-weight: bold;
+    margin-right: 6px;
+  }
+  .scoop-col {
+    border-left: 1px solid #888;
+    padding-left: 14px;
+  }
+  .scoop-col:first-child {
+    border-left: none;
+    padding-left: 0;
+  }
+  .scoop-source {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: bold;
+    color: #8b1a1a;
+    margin-bottom: 4px;
+  }
+  .scoop-headline {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 4px 0 6px;
+    line-height: 1.25;
+  }
+  .scoop-summary {
+    font-size: 13px;
+    color: #333;
+  }
+  .scoop-filed {
+    font-size: 11px;
+    color: #888;
+    margin-top: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .slack-msg {
+    border-bottom: 1px dashed #888;
+    padding: 10px 0;
+  }
+  .slack-msg:last-child { border-bottom: none; }
+  .slack-author {
+    font-weight: bold;
+    font-size: 14px;
+  }
+  .slack-time {
+    font-size: 11px;
+    color: #888;
+    margin-left: 8px;
+  }
+  .slack-text {
+    font-size: 14px;
+    margin-top: 4px;
+    color: #2a2a2a;
+  }
+  .slack-link {
+    font-size: 12px;
+    margin-top: 12px;
+    text-align: right;
+  }
+  .slack-link a { color: #8b1a1a; }
+  .trash-list {
+    columns: 2;
+    column-gap: 32px;
+    font-size: 13px;
+  }
+  .trash-item {
+    margin-bottom: 8px;
+    break-inside: avoid;
+    color: #666;
+  }
+  .trash-item strong { color: #333; }
+  .footer {
+    text-align: center;
+    margin-top: 36px;
+    padding-top: 16px;
+    border-top: 2px solid #1a1a1a;
+    font-size: 11px;
+    color: #777;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  a { color: #8b1a1a; }
+</style>
+</head>
+<body>
+<div class="paper">
+
+  <div class="masthead">
+    <h1>The Morning Dispatch</h1>
+    <div class="subtitle">Winpower Strategies &middot; Established 2026</div>
+    <div class="motto">All the news your morning needs</div>
+  </div>
+
+  <div class="dateline">
+    <span>Tuesday, April 28, 2026</span>
+    <span>Vol. I &middot; No. 118</span>
+    <span>Compiled fresh &middot; for John</span>
+  </div>
+
+  <div class="section">
+    <div class="section-label">The Week Ahead</div>
+    <div class="three-col">
+
+      <div class="day-col">
+        <div class="day-header">Today <span class="date">Apr 28</span></div>
+        <div class="event">
+          <div class="event-time">10:00 AM &ndash; 11:00 AM</div>
+          <div class="event-title">John and Hannah (Obras Campaign)</div>
+          <div class="event-meta">Zoom</div>
+        </div>
+        <div class="event">
+          <div class="event-time">1:00 PM &ndash; 2:00 PM</div>
+          <div class="event-title">WA Legislative Strategy and Updates</div>
+          <div class="event-meta">Google Meet &middot; FairVote WA</div>
+        </div>
+        <div class="event">
+          <div class="event-time">3:00 PM &ndash; 4:00 PM</div>
+          <div class="event-title">Timothy</div>
+          <div class="event-meta">Recurring</div>
+        </div>
+      </div>
+
+      <div class="day-col">
+        <div class="day-header">Wednesday <span class="date">Apr 29</span></div>
+        <div class="event">
+          <div class="event-time">9:30 AM &ndash; 10:30 AM</div>
+          <div class="event-title">Zack Hudgins Class</div>
+          <div class="event-meta"></div>
+        </div>
+        <div class="event">
+          <div class="event-time">4:30 PM &ndash; 6:30 PM</div>
+          <div class="event-title">Jeff Farrow</div>
+          <div class="event-meta"></div>
+        </div>
+      </div>
+
+      <div class="day-col">
+        <div class="day-header">Thursday <span class="date">Apr 30</span></div>
+        <div class="empty">Open day. No meetings on the books.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">The Inbox &middot; Priority Desk</div>
+
+    <div class="email-card">
+      <div class="email-head">
+        <span class="pill high">High</span>
+        <span class="email-sender">drive-shares-dm-noreply@google.com &middot; from Nilu campaign &middot; 7:26 AM</span>
+      </div>
+      <div class="email-subject"><a href="https://mail.google.com/mail/u/0/#inbox/19dd47bba4b80d08">Document shared: "Endorsement Interview Prep"</a></div>
+      <div class="email-reason">Campaign Manager at Neighbors for Nilu started a prep doc and wants you in it. Active endorsement work &mdash; open it and add your read.</div>
+      <div class="reply-box"><span class="reply-label">Suggested move</span>Open the doc, drop in your interview talking points, and send a quick note back to the Nilu team confirming you've added notes.</div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-head">
+        <span class="pill high">High</span>
+        <span class="email-sender">drive-shares-dm-noreply@google.com &middot; from Nilu campaign &middot; 6:53 AM</span>
+      </div>
+      <div class="email-subject"><a href="https://mail.google.com/mail/u/0/#inbox/19dd45e3891ae2de">Share request: "Seattle Building &amp; Construction Trades Council Draft Answers"</a></div>
+      <div class="email-reason">Nilu's team needs access to your draft answers for the Seattle Building Trades questionnaire. They can't move forward without it.</div>
+      <div class="reply-box"><span class="reply-label">Suggested move</span>Grant access to info@neighborsfornilu.com. One click, then you're done.</div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-head">
+        <span class="pill high">High</span>
+        <span class="email-sender">contact@overnightprintingseattle.com &middot; 8:27 AM</span>
+      </div>
+      <div class="email-subject"><a href="https://mail.google.com/mail/u/0/#inbox/19dd14a48e2e3c41">Re: Can you make simple paper signs like the ones in this picture?</a></div>
+      <div class="email-reason">They confirmed they can do the placards and said they printed Katie Wilson's. Ball is in your court &mdash; send specs and quantity.</div>
+      <div class="reply-box"><span class="reply-label">Suggested move</span>Reply with size, quantity, artwork, and which client this is for. Ask for a quote and a turnaround time.</div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-head">
+        <span class="pill med">Medium</span>
+        <span class="email-sender">prasad060@gmail.com &middot; 7:36 AM</span>
+      </div>
+      <div class="email-subject"><a href="https://mail.google.com/mail/u/0/#inbox/19dd035f07099aed">Re: potential races in the future</a></div>
+      <div class="email-reason">Prashant and Manoj said thanks for the 1st LD breakdown and confirmed they're not running this year. No reply needed unless you want to keep the door open.</div>
+      <div class="reply-box"><span class="reply-label">Suggested move</span>A short "happy to keep talking when the time is right" line keeps the relationship warm without committing to anything.</div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-head">
+        <span class="pill med">Medium</span>
+        <span class="email-sender">ywilburn@fairvote.org &middot; 7:21 AM</span>
+      </div>
+      <div class="email-subject"><a href="https://mail.google.com/mail/u/0/#inbox/19dd4780ae6ba9e6">Media Monitoring 4-28-2026</a></div>
+      <div class="email-reason">FairVote's daily clips. Lead piece: ranked choice voting and Arab American representation. Worth a skim before the 1pm WA Legislative call.</div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-head">
+        <span class="pill low">Low</span>
+        <span class="email-sender">info@analystinstitute.org &middot; 5:04 AM</span>
+      </div>
+      <div class="email-subject"><a href="https://mail.google.com/mail/u/0/#inbox/19dd3f9c5ae87a4e">Deadline extended: Design to Scale LOI by 5/1</a></div>
+      <div class="email-reason">Three more days to submit a letter of intent. Only relevant if you've got a research idea you want to pitch.</div>
+    </div>
+
+  </div>
+
+  <div class="section">
+    <div class="section-label">The Latest Scoop</div>
+    <div class="four-col">
+
+      <div class="scoop-col">
+        <div class="scoop-source">TLDR</div>
+        <div class="scoop-headline">OpenAI misses its own user and revenue targets</div>
+        <div class="scoop-summary">OpenAI fell short of internal benchmarks for new users and revenue, putting pressure on its spending plans. The company is also renegotiating terms with Microsoft. A separate Manus deal got blocked.</div>
+        <div class="scoop-filed">Filed Apr 28 &middot; 6:42 AM</div>
+      </div>
+
+      <div class="scoop-col">
+        <div class="scoop-source">The Neuron</div>
+        <div class="scoop-headline">OpenAI moves to put itself in your pocket</div>
+        <div class="scoop-summary">OpenAI is building toward a full Apple-style hardware-and-software stack. The phone push is part of a bigger play to own the device, the OS layer, and the assistant on top.</div>
+        <div class="scoop-filed">Filed Apr 28 &middot; 3:02 AM</div>
+      </div>
+
+      <div class="scoop-col">
+        <div class="scoop-source">The Rundown</div>
+        <div class="scoop-headline">OpenAI rewrites its Microsoft deal</div>
+        <div class="scoop-summary">The two companies are renegotiating their cloud and licensing terms. The piece also walks through ChatGPT Workspace Agents, OpenAI's new push to give teams shared AI teammates.</div>
+        <div class="scoop-filed">Filed Apr 28 &middot; 3:05 AM</div>
+      </div>
+
+      <div class="scoop-col">
+        <div class="scoop-source">Daily Drop</div>
+        <div class="scoop-headline">Hyatt cuts loyalty perks again</div>
+        <div class="scoop-summary">Hyatt rolled back program benefits, drawing fresh complaints from frequent travelers. Daily Drop also flags one hotel program worth watching as competitors hold steadier ground.</div>
+        <div class="scoop-filed">Filed Apr 28 &middot; 3:33 AM</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Slack Briefing &middot; #campaign</div>
+
+    <div class="slack-msg">
+      <span class="slack-author">Fiona Whitver</span><span class="slack-time">Apr 9 &middot; 11:24 AM PT</span>
+      <div class="slack-text">Luc wants to keep canvassing tight-knit until closer to launch. We won't need to rally anyone yet. Friday through Monday will probably need a couple of turfs &mdash; five max, three min.</div>
+    </div>
+
+    <div class="slack-msg">
+      <span class="slack-author">Logan Camporeale</span><span class="slack-time">Apr 9 &middot; 11:12 AM PT</span>
+      <div class="slack-text">Should we try to put together a last-minute community canvass for this weekend?</div>
+    </div>
+
+    <div class="slack-msg">
+      <span class="slack-author">Fiona Whitver</span><span class="slack-time">Apr 9 &middot; 10:13 AM PT</span>
+      <div class="slack-text">Sounds like we get lit end of day tomorrow.</div>
+    </div>
+
+    <div class="slack-msg">
+      <span class="slack-author">Logan Camporeale</span><span class="slack-time">Apr 6 &middot; 5:06 PM PT</span>
+      <div class="slack-text">Votebuilder access secured.</div>
+    </div>
+
+    <div class="slack-msg">
+      <span class="slack-author">Luc Jasmin</span><span class="slack-time">Apr 2 &middot; 12:00 PM PT</span>
+      <div class="slack-text">Let's go. Support is coming in like crazy.</div>
+    </div>
+
+    <div class="slack-msg">
+      <span class="slack-author">Fiona Whitver</span><span class="slack-time">Apr 2 &middot; 9:59 AM PT</span>
+      <div class="slack-text">Instagram is up. Send it to your friends and family, and follow it yourself. <a href="https://www.instagram.com/electluc">instagram.com/electluc</a></div>
+    </div>
+
+    <div class="slack-link"><a href="https://lucjasminforstaterep.slack.com/archives/C0AK6SZ0ETW">Open #campaign in Slack &rarr;</a></div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">The Trash Pile</div>
+    <div class="trash-list">
+      <div class="trash-item"><strong>Your next stay, half price</strong> &mdash; mail@eg.expedia.com &middot; marketing</div>
+      <div class="trash-item"><strong>Virgin Atlantic Offer: 5% Rewards</strong> &mdash; hello@capitaloneshopping.com &middot; marketing</div>
+      <div class="trash-item"><strong>Weekly Stack digest</strong> &mdash; no-reply@substack.com &middot; automated digest</div>
+      <div class="trash-item"><strong>Substack notes activity</strong> &mdash; no-reply@substack.com &middot; automated digest</div>
+      <div class="trash-item"><strong>$69 Southwest sale</strong> &mdash; SouthwestAirlines@iluv.southwest.com &middot; marketing</div>
+      <div class="trash-item"><strong>How to decode the King's Speech</strong> &mdash; politicoplaybook@email.politico.com &middot; newsletter</div>
+      <div class="trash-item"><strong>You received $625.00 on Apr 27</strong> &mdash; support@actblue.com &middot; automated receipt</div>
+      <div class="trash-item"><strong>E-Payment Report for Winpower Strategies</strong> &mdash; QBOPayrollNoReply@intuit.com &middot; automated, cc'd to bookkeeper</div>
+      <div class="trash-item"><strong>A scheduled post was published</strong> &mdash; wix-team@notification.wix.com &middot; automated</div>
+    </div>
+  </div>
+
+  <div class="footer">&mdash; End of Edition &mdash;</div>
+
+</div>
+</body>
+</html>
